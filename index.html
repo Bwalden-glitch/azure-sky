@@ -1,0 +1,94 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Azure Sky</title>
+<meta name="description" content="Azure Sky: Brennan Walden's player for Logic bounces.">
+<meta name="theme-color" content="#170c03">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Azure Sky">
+<meta name="referrer" content="no-referrer">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-32.png">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header id="top">
+  <img src="img/cover.jpg" alt="" class="logo">
+  <h1 class="wordmark">Azure Sky</h1>
+  <button id="refreshBtn" class="iconbtn" aria-label="Refresh library" title="Refresh library">⟳</button>
+</header>
+
+<main id="main">
+  <section id="sources" class="card">
+    <div class="src-row">
+      <div class="src-info">
+        <div class="src-title">Dropbox · <span class="mono">Logic Bounces</span></div>
+        <div id="dbxStatus" class="src-sub"></div>
+      </div>
+      <button id="dbxBtn" class="btn">Connect Dropbox</button>
+    </div>
+    <div class="src-row">
+      <div class="src-info">
+        <div class="src-title">On this iPhone</div>
+        <div class="src-sub">Pick tracks from Files, iCloud Drive or Dropbox. They stay saved in the app.</div>
+      </div>
+      <label class="btn gold" for="filePick">Add from this iPhone</label>
+      <input id="filePick" type="file" accept="audio/*,.mp3,.wav,.aif,.aiff,.m4a" multiple hidden>
+    </div>
+  </section>
+
+  <div class="searchwrap">
+    <input id="search" type="search" placeholder="Search tracks" autocomplete="off" enterkeyhint="search">
+    <span id="count" class="count"></span>
+  </div>
+
+  <ul id="list" class="list"></ul>
+  <div id="empty" class="empty" hidden>
+    <img src="img/cover.jpg" alt="">
+    <p class="big">No tracks yet</p>
+    <p>Tap <b>Add from this iPhone</b> to load bounces now. Once Dropbox is connected, anything Logic bounces into <b>Logic Bounces</b> shows up here on its own.</p>
+  </div>
+  <p id="footnote" class="footnote">Private: your audio never leaves your Dropbox and this phone.</p>
+</main>
+
+<!-- Mini player -->
+<div id="mini" class="mini" hidden>
+  <div class="mini-prog"><div id="miniFill"></div></div>
+  <button id="miniOpen" class="mini-open" aria-label="Open player">
+    <img id="miniArt" src="img/cover.jpg" alt="">
+    <span class="mini-text"><span id="miniTitle" class="t"></span><span id="miniSub" class="s"></span></span>
+  </button>
+  <button id="miniPlay" class="iconbtn big" aria-label="Play">▶</button>
+  <button id="miniNext" class="iconbtn" aria-label="Next">⏭</button>
+</div>
+
+<!-- Full now-playing sheet -->
+<div id="sheet" class="sheet" hidden>
+  <div class="sheet-bg"></div>
+  <div class="sheet-inner">
+    <button id="sheetClose" class="grab" aria-label="Close player"><span></span></button>
+    <img id="npArt" class="np-art" src="img/cover.jpg" alt="">
+    <div class="np-title" id="npTitle"></div>
+    <div class="np-sub" id="npSub">Azure Sky</div>
+    <div class="np-status" id="npStatus"></div>
+    <input id="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek">
+    <div class="times"><span id="tCur">0:00</span><span id="tDur">0:00</span></div>
+    <div class="controls">
+      <button id="prevBtn" class="iconbtn" aria-label="Previous">⏮</button>
+      <button id="back15" class="iconbtn sm" aria-label="Back 15 seconds">-15</button>
+      <button id="playBtn" class="playbig" aria-label="Play">▶</button>
+      <button id="fwd15" class="iconbtn sm" aria-label="Forward 15 seconds">+15</button>
+      <button id="nextBtn" class="iconbtn" aria-label="Next">⏭</button>
+    </div>
+    <div class="extras">
+      <button id="loopBtn" class="pill" aria-pressed="false">Loop track</button>
+      <button id="speedBtn" class="pill">Speed 1×</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+<audio id="audio" preload="auto" playsinline></audio>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body></html>
